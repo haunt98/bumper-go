@@ -24,17 +24,17 @@ var (
 )
 
 func gitRemote(ctx context.Context) (*url.URL, error) {
-	gitOuput, err := exec.CommandContext(ctx, "git", "remote", "-v").CombinedOutput()
+	gitOutput, err := exec.CommandContext(ctx, "git", "remote", "-v").CombinedOutput()
 	if err != nil {
 		return nil, fmt.Errorf("git: failed to remote: %w", err)
 	}
-	slog.Debug("git remote", "output", gitOuput)
+	slog.Debug("git remote", "output", gitOutput)
 
-	// Example gitOuput
+	// Example gitOutput
 	// origin  https://github.com/haunt98/haha.git (fetch)
 	// origin  https://github.com/haunt98/haha.git (push)
 	var rawURL string
-	for line := range strings.SplitSeq(string(gitOuput), "\n") {
+	for line := range strings.SplitSeq(string(gitOutput), "\n") {
 		line := strings.TrimSpace(line)
 		if line == "" {
 			continue
@@ -106,11 +106,11 @@ func gitTag(ctx context.Context, tag, releaseMsg string) error {
 }
 
 func gitPush(ctx context.Context, newTag string) error {
-	gitOuput, err := exec.CommandContext(ctx, "git", "push", gitRemoteOrigin, newTag).CombinedOutput()
+	gitOutput, err := exec.CommandContext(ctx, "git", "push", gitRemoteOrigin, newTag).CombinedOutput()
 	if err != nil {
 		return fmt.Errorf("git: failed to push: %w", err)
 	}
-	slog.Debug("git push", "output", gitOuput)
+	slog.Debug("git push", "output", gitOutput)
 
 	return nil
 }

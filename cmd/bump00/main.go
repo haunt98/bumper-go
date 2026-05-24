@@ -29,7 +29,7 @@ const (
 )
 
 func init() {
-	flag.BoolVar(&flagDebug, "debug", false, "Debug mode, print eveyrthing")
+	flag.BoolVar(&flagDebug, "debug", false, "Debug mode, print everything")
 	flag.BoolVar(&flagDryRun, "dry-run", false, "Will not do anything dangerous")
 	flag.BoolVar(&flagRelease, "release", false, "Bump patch version, not RC anymore")
 	flag.BoolVar(&flagReleaseMinor, "release-minor", false, "Bump minor not patch when release")
