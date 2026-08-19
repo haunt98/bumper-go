@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## v0.0.16 (2026-08-19)
+
+### Others
+
+- chore: fix typo (2026-05-24)
+
+- chore: update lint (2026-05-10)
+
+- chore(changelog): generate v0.0.15 (2026-04-20)
+
+### Build
+
+- build: bump go deps (2026-08-19)
+
 ## v0.0.15 (2026-04-20)
 
 ### Added
