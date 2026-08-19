@@ -87,7 +87,7 @@ func main() {
 	}
 
 	if flagReleaseRemote {
-		if err := gitRelease(ctx, newTag, remoteURL, flagReleaseMessage); err != nil {
+		if err := gitRelease(newTag, remoteURL, flagReleaseMessage); err != nil {
 			slog.Error("git release", "error", err)
 			return
 		}

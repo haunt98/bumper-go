@@ -115,7 +115,7 @@ func gitPush(ctx context.Context, newTag string) error {
 	return nil
 }
 
-func gitRelease(ctx context.Context, tag string, remoteURL *url.URL, releaseMsg string) error {
+func gitRelease(tag string, remoteURL *url.URL, releaseMsg string) error {
 	netrcData, err := netrc.ParseFile(netrcPath)
 	if err != nil {
 		return fmt.Errorf("netrc: failed to parse file: %w", err)
@@ -136,13 +136,13 @@ func gitRelease(ctx context.Context, tag string, remoteURL *url.URL, releaseMsg 
 	}
 
 	if strings.Contains(strings.ToLower(remoteURL.Hostname()), "gitlab") {
-		return gitReleaseGitLab(ctx, netrcPassword, remoteURL, tag, releaseMsg)
+		return gitReleaseGitLab(netrcPassword, remoteURL, tag, releaseMsg)
 	}
 
 	return ErrNotSupportHost
 }
 
-func gitReleaseGitLab(ctx context.Context, token string, remoteURL *url.URL, tag, releaseMsg string) error {
+func gitReleaseGitLab(token string, remoteURL *url.URL, tag, releaseMsg string) error {
 	g, err := gitlab.NewClient(token, gitlab.WithBaseURL("https://"+remoteURL.Hostname()+"/api/v4"))
 	if err != nil {
 		return fmt.Errorf("gitlab: failed to new client: %w", err)
