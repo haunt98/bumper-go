@@ -68,6 +68,21 @@ func TestSortTags(t *testing.T) {
 				semver.MustParse("0.0.1-RC1"),
 			},
 		},
+		{
+			name: "rc hotfix",
+			tags: []*semver.Version{
+				semver.MustParse("0.0.1-RC1-hotfix"),
+				semver.MustParse("0.0.1-RC2-hotfix"),
+				semver.MustParse("0.0.1-RC9-hotfix"),
+				semver.MustParse("0.0.1-RC11-hotfix"),
+			},
+			want: []*semver.Version{
+				semver.MustParse("0.0.1-RC11-hotfix"),
+				semver.MustParse("0.0.1-RC9-hotfix"),
+				semver.MustParse("0.0.1-RC2-hotfix"),
+				semver.MustParse("0.0.1-RC1-hotfix"),
+			},
+		},
 	}
 
 	for _, tc := range tests {
@@ -234,6 +249,45 @@ func TestGenNewTag(t *testing.T) {
 			isHotfix:   true,
 			wantOldTag: "v0.0.1",
 			wantNewTag: "v0.0.2-RC1-hotfix",
+		},
+		{
+			name: "release hotfix with previous hotfix",
+			rawTags: []string{
+				"v0.0.1-hotfix",
+			},
+			isRelease:  true,
+			isHotfix:   true,
+			wantOldTag: "v0.0.1-hotfix",
+			wantNewTag: "v0.0.2-hotfix",
+		},
+		{
+			name: "release with previous hotfix",
+			rawTags: []string{
+				"v0.0.1-hotfix",
+			},
+			isRelease:  true,
+			wantOldTag: "v0.0.1-hotfix",
+			wantNewTag: "v0.0.2",
+		},
+		{
+			name: "rc hotfix with previous hotfix",
+			rawTags: []string{
+				"v0.0.1-hotfix",
+			},
+			isRelease:  false,
+			isHotfix:   true,
+			wantOldTag: "v0.0.1-hotfix",
+			wantNewTag: "v0.0.2-RC1-hotfix",
+		},
+		{
+			name: "rc hotfix with previous rc hotfix",
+			rawTags: []string{
+				"v0.0.1-RC1-hotfix",
+			},
+			isRelease:  false,
+			isHotfix:   true,
+			wantOldTag: "v0.0.1-RC1-hotfix",
+			wantNewTag: "v0.0.1-RC2-hotfix",
 		},
 	}
 

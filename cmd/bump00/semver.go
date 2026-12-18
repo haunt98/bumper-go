@@ -17,16 +17,28 @@ func (c Collection) Len() int {
 	return len(c)
 }
 
+func stripHotfix(prerelease string) string {
+	if prerelease == "hotfix" {
+		return ""
+	}
+
+	return strings.TrimSuffix(prerelease, "-hotfix")
+}
+
 func (c Collection) Less(i, j int) bool {
 	// Compare RC
+	prereleaseI := stripHotfix(c[i].Prerelease())
+	prereleaseJ := stripHotfix(c[j].Prerelease())
 	if c[i].Major() == c[j].Major() &&
 		c[i].Minor() == c[j].Minor() &&
 		c[i].Patch() == c[j].Patch() &&
-		strings.HasPrefix(c[i].Prerelease(), "RC") &&
-		strings.HasPrefix(c[j].Prerelease(), "RC") {
-		rcI := cast.ToInt(strings.TrimPrefix(c[i].Prerelease(), "RC"))
-		rcJ := cast.ToInt(strings.TrimPrefix(c[j].Prerelease(), "RC"))
-		return rcI > rcJ
+		strings.HasPrefix(prereleaseI, "RC") &&
+		strings.HasPrefix(prereleaseJ, "RC") {
+		rcI := cast.ToInt(strings.TrimPrefix(prereleaseI, "RC"))
+		rcJ := cast.ToInt(strings.TrimPrefix(prereleaseJ, "RC"))
+		if rcI != rcJ {
+			return rcI > rcJ
+		}
 	}
 
 	return c[i].GreaterThan(c[j])
@@ -75,7 +87,7 @@ func genNewTag(rawTags []string, isRelease, isReleaseMinor, isHotfix bool) (stri
 					oldTag.Minor()+1,
 				)
 			} else {
-				if oldTag.Prerelease() == "" {
+				if stripHotfix(oldTag.Prerelease()) == "" {
 					// Old tag is release
 					// Only bump patch
 					// v0.2.3 -> v0.2.4
@@ -113,7 +125,7 @@ func genNewTag(rawTags []string, isRelease, isReleaseMinor, isHotfix bool) (stri
 			// Otherwise old tag already have RC
 			// Only bump RC
 			// v0.2.0-RC1, v0.2.0, v0.1.0-RC2, v0.1.0-RC1 -> v0.2.0-RC2
-			oldPrerelease := oldTag.Prerelease()
+			oldPrerelease := stripHotfix(oldTag.Prerelease())
 			if oldPrerelease == "" {
 				// Old tag is already release
 				// Bump patch with RC1
