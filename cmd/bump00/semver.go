@@ -42,7 +42,7 @@ func sortTags(tags []*semver.Version) {
 }
 
 // Version is MAJOR.MINOR.PATCH.PRERELEASE
-func genNewTag(rawTags []string, isRelease, isReleaseMinor bool) (string, string) {
+func genNewTag(rawTags []string, isRelease, isReleaseMinor, isHotfix bool) (string, string) {
 	tags := make([]*semver.Version, 0, 100)
 	for _, rawTag := range rawTags {
 		tag, err := semver.NewVersion(rawTag)
@@ -139,6 +139,10 @@ func genNewTag(rawTags []string, isRelease, isReleaseMinor bool) (string, string
 				)
 			}
 		}
+	}
+
+	if isHotfix {
+		newTagStr = fmt.Sprintf("%s-hotfix", newTagStr)
 	}
 
 	if oldTagStr != "" && !strings.HasPrefix(oldTagStr, "v") {

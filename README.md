@@ -39,3 +39,11 @@ bump00 --release
 - If latest tag is RC, it will only remove RC: `v1.2.4-RC1` -> `v1.2.4`
 
 You can **mixed** RC and release mode.
+
+Hotfix mode:
+
+```sh
+bump00 --release --hotfix
+```
+
+- It will add postfix `-hotfix` to the generated tag: `v1.2.3` -> `v1.2.4-hotfix`

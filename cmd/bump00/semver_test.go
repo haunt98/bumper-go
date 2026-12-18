@@ -84,6 +84,7 @@ func TestGenNewTag(t *testing.T) {
 		rawTags        []string
 		isRelease      bool
 		isReleaseMinor bool
+		isHotfix       bool
 		wantOldTag     string
 		wantNewTag     string
 	}{
@@ -206,11 +207,39 @@ func TestGenNewTag(t *testing.T) {
 			wantOldTag: "v0.0.2-RC1",
 			wantNewTag: "v0.0.2-RC2",
 		},
+		{
+			name:       "release hotfix empty",
+			rawTags:    []string{},
+			isRelease:  true,
+			isHotfix:   true,
+			wantOldTag: "",
+			wantNewTag: "v0.0.1-hotfix",
+		},
+		{
+			name: "release hotfix with previous release",
+			rawTags: []string{
+				"v0.0.1",
+			},
+			isRelease:  true,
+			isHotfix:   true,
+			wantOldTag: "v0.0.1",
+			wantNewTag: "v0.0.2-hotfix",
+		},
+		{
+			name: "rc hotfix with previous release",
+			rawTags: []string{
+				"v0.0.1",
+			},
+			isRelease:  false,
+			isHotfix:   true,
+			wantOldTag: "v0.0.1",
+			wantNewTag: "v0.0.2-RC1-hotfix",
+		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			gotOldTag, gotNewTag := genNewTag(tc.rawTags, tc.isRelease, tc.isReleaseMinor)
+			gotOldTag, gotNewTag := genNewTag(tc.rawTags, tc.isRelease, tc.isReleaseMinor, tc.isHotfix)
 			assert.Equal(t, tc.wantOldTag, gotOldTag)
 			assert.Equal(t, tc.wantNewTag, gotNewTag)
 		})

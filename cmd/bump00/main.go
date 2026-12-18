@@ -15,6 +15,7 @@ const NameApp = "bump00"
 var (
 	flagDebug          bool
 	flagDryRun         bool
+	flagHotfix         bool
 	flagRelease        bool
 	flagReleaseMinor   bool
 	flagReleaseRemote  bool
@@ -31,6 +32,7 @@ const (
 func init() {
 	flag.BoolVar(&flagDebug, "debug", false, "Debug mode, print everything")
 	flag.BoolVar(&flagDryRun, "dry-run", false, "Will not do anything dangerous")
+	flag.BoolVar(&flagHotfix, "hotfix", false, "Add -hotfix postfix to tag")
 	flag.BoolVar(&flagRelease, "release", false, "Bump patch version, not RC anymore")
 	flag.BoolVar(&flagReleaseMinor, "release-minor", false, "Bump minor not patch when release")
 	flag.BoolVar(&flagReleaseRemote, "release-remote", false, "Release to the wild, support GitLab for now")
@@ -65,7 +67,7 @@ func main() {
 		return
 	}
 
-	oldTag, newTag := genNewTag(rawTags, flagRelease, flagReleaseMinor)
+	oldTag, newTag := genNewTag(rawTags, flagRelease, flagReleaseMinor, flagHotfix)
 	if oldTag != "" {
 		color.PrintAppOK(NameApp, fmt.Sprintf("Tag: %s -> %s", oldTag, newTag))
 	} else {
